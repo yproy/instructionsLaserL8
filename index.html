@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Assistant Genmitsu L8 40W - CutLabX</title>
+  <style>
+    :root {
+      --bg: #121212;
+      --card: #1e1e1e;
+      --primary: #00b0ff;
+      --success: #00c853;
+      --warning: #ff9100;
+      --text: #f5f5f5;
+      --muted: #b0b0b0;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+      display: flex; flex-direction: column; min-height: 100vh;
+    }
+    .header { text-align: center; margin-bottom: 12px; }
+    .badge {
+      display: inline-block; background: #2c3e50; color: #4fc3f7;
+      padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; margin-bottom: 6px;
+    }
+    .progress-bar {
+      width: 100%; height: 8px; background: #333; border-radius: 4px; overflow: hidden; margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%; background: var(--primary); width: 20%; transition: width 0.3s ease;
+    }
+    .card {
+      background: var(--card); border-radius: 16px; padding: 20px; flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    h2 { margin-top: 0; color: var(--primary); font-size: 1.3rem; }
+    ul { padding-left: 20px; line-height: 1.6; font-size: 1.05rem; }
+    li { margin-bottom: 10px; }
+    .tip {
+      background: rgba(255, 145, 0, 0.15); border-left: 4px solid var(--warning);
+      padding: 12px; border-radius: 6px; font-size: 0.95rem; margin-top: 10px;
+    }
+    .btn-cheat {
+      background: #2b3a4a; color: #4fc3f7; border: 1px solid #4fc3f7;
+      width: 100%; padding: 12px; border-radius: 10px; margin-top: 14px; font-size: 0.95rem;
+    }
+    .nav-buttons { display: flex; gap: 12px; margin-top: 20px; }
+    button {
+      border: none; border-radius: 12px; padding: 16px; font-size: 1rem;
+      font-weight: bold; cursor: pointer; transition: opacity 0.2s;
+    }
+    button:active { opacity: 0.8; }
+    .btn-prev { background: #333; color: var(--text); flex: 1; }
+    .btn-prev:disabled { opacity: 0.3; cursor: not-allowed; }
+    .btn-next { background: var(--success); color: #000; flex: 2; }
+
+    /* Boîtes de dialogue modales */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal {
+      background: var(--card); border-radius: 16px; padding: 20px; max-width: 420px; width: 100%;
+      border: 1px solid #333; max-height: 85vh; overflow-y: auto;
+    }
+    .modal h3 { margin-top: 0; color: var(--warning); text-align: center; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+    .btn-cancel { background: #444; color: white; flex: 1; }
+    .btn-confirm { background: var(--primary); color: #000; flex: 1; }
+
+    /* Tableau des réglages 40W */
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid #333; text-align: left; }
+    th { color: var(--primary); font-weight: bold; }
+    .tag-grav { background: #1b5e20; color: #a5d6a7; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; }
+    .tag-cut { background: #b71c1c; color: #ffcdd2; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="badge">Genmitsu L8 (40W) • CutLabX</div><br>
+    <span id="step-counter" style="color: var(--muted); font-size: 0.9rem;">Étape 1 sur 5</span>
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+  </div>
+
+  <div class="card">
+    <div>
+      <h2 id="step-title"></h2>
+      <ul id="step-list"></ul>
+      <div class="tip" id="step-tip"></div>
+      <button class="btn-cheat" onclick="openCheatSheet()">📊 Aide-mémoire Réglages 40W</button>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-prev" id="btn-prev" onclick="prevStep()">← Retour</button>
+      <button class="btn-next" id="btn-next" onclick="openConfirm()">Étape faite ✓</button>
+    </div>
+  </div>
+
+  <!-- Modale de confirmation -->
+  <div class="modal-overlay" id="modal-confirm">
+    <div class="modal" style="text-align: center;">
+      <h3>Confirmation requise</h3>
+      <p id="modal-text">As-tu bien terminé toutes les consignes de cette étape ?</p>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModals()">Non, vérifier</button>
+        <button class="btn-confirm" onclick="confirmStep()">Oui, continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale des réglages 40W -->
+  <div class="modal-overlay" id="modal-cheat">
+    <div class="modal">
+      <h3 style="color: var(--primary);">Réglages de départ (L8 40W)</h3>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0;">
+        Vitesses en <strong>mm/min</strong>. Fais toujours un petit test sur une chute avant de lancer ton projet.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Matériau</th>
+            <th>Mode</th>
+            <th>Vitesse</th>
+            <th>Puiss.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Contreplaqué / Pin</td>
+            <td><span class="tag-grav">Gravure</span></td>
+            <td>30 000</td>
+            <td>80 %</td>
+          </tr>
+          <tr>
+            <td>MDF</td>
+            <td><span class="tag-grav">Gravure</span></td>
+            <td>35 000</td>
+            <td>80 %</td>
+          </tr>
+          <tr>
+            <td>Contreplaqué 3 mm</td>
+            <td><span class="tag-cut">Découpe</span></td>
+            <td>1 800</td>
+            <td>100 %</td>
+          </tr>
+          <tr>
+            <td>Contreplaqué 6 mm</td>
+            <td><span class="tag-cut">Découpe</span></td>
+            <td>800</td>
+            <td>100 %</td>
+          </tr>
+          <tr>
+            <td>Acrylique noir</td>
+            <td><span class="tag-grav">Gravure</span></td>
+            <td>35 000</td>
+            <td>80 %</td>
+          </tr>
+          <tr>
+            <td>Acrylique noir 3 mm</td>
+            <td><span class="tag-cut">Découpe</span></td>
+            <td>900</td>
+            <td>100 %</td>
+          </tr>
+          <tr>
+            <td>Carton / Papier épais</td>
+            <td><span class="tag-grav">Gravure</span></td>
+            <td>35 000</td>
+            <td>80 %</td>
+          </tr>
+          <tr>
+            <td>Carton 2 mm</td>
+            <td><span class="tag-cut">Découpe</span></td>
+            <td>6 000</td>
+            <td>80 %</td>
+          </tr>
+          <tr>
+            <td>Verre / Ardoise</td>
+            <td><span class="tag-grav">Gravure</span></td>
+            <td>6 000</td>
+            <td>100 %</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="modal-actions">
+        <button class="btn-confirm" style="width: 100%;" onclick="closeModals()">Fermer l'aide-mémoire</button>
+      </div>
+    </div>
+  </div>
+<!-- FIN DE LA PARTIE 1 : COLLEZ LA PARTIE 2 JUSTE EN DESSOUS -->
+
+<!-- DÉBUT DE LA PARTIE 2 : À COLLER APRÈS LA PARTIE 1 -->
+  <script>
+    const steps = [
+      {
+        title: "1. Allumage & Mise au point (Focale)",
+        items: [
+          "Allume la Genmitsu L8 et vérifie que le tuyau d'extraction d'air est placé vers l'extérieur.",
+          "Ouvre le capot orange et pose ta pièce bien à plat sur le plateau nid d'abeille.",
+          "Tourne la molette de mise au point sur la tête laser 40W selon l'épaisseur de ton matériau (ex. cran 3 mm, 5 mm ou 7 mm)."
+        ],
+        tip: "💡 Active toujours la pompe d'assistance d'air (Air Assist) pour éviter de noircir le bois."
+      },
+      {
+        title: "2. Connexion Wi-Fi à CutLabX",
+        items: [
+          "Sur ton téléphone, connecte-toi au réseau Wi-Fi « Genmitsu-L8-xxxx ».",
+          "Ouvre l'application CutLabX et connecte-toi à la machine.",
+          "Appuie sur l'icône Caméra dans CutLabX pour actualiser la photo du plateau et voir ta pièce."
+        ],
+        tip: "📶 Si le téléphone signale « Pas d'accès Internet », choisis de rester connecté à ce Wi-Fi."
+      },
+      {
+        title: "3. Placement & Réglages (40W)",
+        items: [
+          "Place et redimensionne ton dessin sur la photo de ta pièce dans CutLabX.",
+          "Vérifie que ton dessin reste dans la zone utile du module 40W (390 × 390 mm max).",
+          "Entre la Vitesse (mm/min) et la Puissance (%) en t'aidant du bouton ci-dessous."
+        ],
+        tip: "⚡ Avec un laser 40W, il faut aller très vite (25 000 à 35 000 mm/min) en gravure pour ne pas creuser le bois."
+      },
+      {
+        title: "4. Cadrage de sécurité (Frame)",
+        items: [
+          "Ferme complètement le capot orange de la L8.",
+          "Appuie sur « Aperçu » dans CutLabX (ou sur le bouton Frame à l'avant de la machine).",
+          "Vérifie à travers le capot que le rectangle lumineux reste bien sur ta pièce."
+        ],
+        tip: "🔄 Si le cadre déborde, déplace ton visuel dans CutLabX et relance l'aperçu."
+      },
+      {
+        title: "5. Gravure & Surveillance",
+        items: [
+          "Vérifie que le capot est bien fermé (sécurité obligatoire).",
+          "Appuie sur « Gravure » dans CutLabX (ou sur le bouton Start de la machine).",
+          "Reste à proximité de la machine jusqu'à la fin du travail."
+        ],
+        tip: "💨 À la fin, laisse l'extracteur tourner 15 secondes capot fermé avant de récupérer ta pièce."
+      }
+    ];
+
+    let current = 0;
+
+    function render() {
+      const s = steps[current];
+      document.getElementById("step-counter").textContent = `Étape ${current + 1} sur ${steps.length}`;
+      document.getElementById("progress").style.width = `${((current + 1) / steps.length) * 100}%`;
+      document.getElementById("step-title").textContent = s.title;
+      document.getElementById("step-tip").textContent = s.tip;
+
+      const list = document.getElementById("step-list");
+      list.innerHTML = "";
+      s.items.forEach(text => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        list.appendChild(li);
+      });
+
+      document.getElementById("btn-prev").disabled = current === 0;
+      document.getElementById("btn-next").textContent = current === steps.length - 1 ? "Terminer ✓" : "Étape faite ✓";
+    }
+
+    function openConfirm() {
+      document.getElementById("modal-text").textContent =
+        `Confirmes-tu avoir complété : « ${steps[current].title} » ?`;
+      document.getElementById("modal-confirm").style.display = "flex";
+    }
+
+    function openCheatSheet() {
+      document.getElementById("modal-cheat").style.display = "flex";
+    }
+
+    function closeModals() {
+      document.getElementById("modal-confirm").style.display = "none";
+      document.getElementById("modal-cheat").style.display = "none";
+    }
+
+    function confirmStep() {
+      closeModals();
+      if (current < steps.length - 1) {
+        current++;
+        render();
+      } else {
+        alert("Gravure terminée ! Attends que la fumée soit évacuée avant d'ouvrir le capot.");
+        current = 0;
+        render();
+      }
+    }
+
+    function prevStep() {
+      if (current > 0) {
+        current--;
+        render();
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
