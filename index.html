@@ -1,9 +1,8 @@
-<!-- DÉBUT PARTIE 1 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Assistant Genmitsu L8 40W - CutLabX</title>
   <style>
     :root {
@@ -37,12 +36,11 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     }
     h2 { margin-top: 0; color: var(--primary); font-size: 1.3rem; }
-    h3 { margin-top: 0; font-size: 1.05rem; color: #4fc3f7; }
-    ul, ol { padding-left: 20px; line-height: 1.55; font-size: 1rem; }
-    li { margin-bottom: 8px; }
+    ul { padding-left: 20px; line-height: 1.6; font-size: 1.05rem; }
+    li { margin-bottom: 10px; }
     .tip {
       background: rgba(255, 145, 0, 0.15); border-left: 4px solid var(--warning);
-      padding: 12px; border-radius: 6px; font-size: 0.92rem; margin-top: 12px;
+      padding: 12px; border-radius: 6px; font-size: 0.95rem; margin-top: 10px;
     }
     .btn-cheat {
       background: #2b3a4a; color: #4fc3f7; border: 1px solid #4fc3f7;
@@ -50,7 +48,7 @@
     }
     .nav-buttons { display: flex; gap: 12px; margin-top: 20px; }
     button {
-      border: none; border-radius: 12px; padding: 14px; font-size: 0.98rem;
+      border: none; border-radius: 12px; padding: 16px; font-size: 1rem;
       font-weight: bold; cursor: pointer; transition: opacity 0.2s;
     }
     button:active { opacity: 0.8; }
@@ -58,38 +56,7 @@
     .btn-prev:disabled { opacity: 0.3; cursor: not-allowed; }
     .btn-next { background: var(--success); color: #000; flex: 2; }
 
-    /* Styles du module choix de fichier & grille de test */
-    .choice-group { display: flex; gap: 10px; margin: 12px 0; flex-wrap: wrap; }
-    .btn-choice {
-      flex: 1; min-width: 140px; background: #262626; color: var(--text);
-      border: 2px solid #444; padding: 12px; border-radius: 12px; font-size: 0.92rem;
-    }
-    .btn-choice.active { border-color: var(--primary); background: rgba(0, 176, 255, 0.15); color: #4fc3f7; }
-    .sub-box {
-      background: #252525; border: 1px solid #383838; border-radius: 12px;
-      padding: 14px; margin-top: 12px;
-    }
-    .focus-alert {
-      background: rgba(255, 145, 0, 0.12); border-left: 4px solid var(--warning);
-      border-radius: 8px; padding: 12px; margin-top: 12px;
-    }
-    select {
-      width: 100%; padding: 12px; border-radius: 10px; background: #121212;
-      color: var(--text); border: 1px solid #555; font-size: 1rem; margin-top: 8px;
-    }
-    .params-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
-    .param-card { background: #181818; padding: 8px 10px; border-radius: 8px; border: 1px solid #333; }
-    .param-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
-    .param-val { font-size: 1rem; font-weight: bold; color: var(--primary); margin-top: 2px; }
-    .btn-dl-img { width: 100%; background: #0288d1; color: #fff; margin-top: 10px; }
-    .btn-dl-nc { width: 100%; background: #2e7d32; color: #fff; margin-top: 10px; }
-    .mini-grid { width: 100%; border-collapse: collapse; font-size: 0.75rem; margin-top: 8px; text-align: center; }
-    .mini-grid th, .mini-grid td { border: 1px solid #444; padding: 4px 2px; text-align: center; }
-    .mini-grid th { background: #1a1a1a; color: #4fc3f7; }
-    .center-cell { background: rgba(0, 200, 83, 0.25); color: #69f0ae; font-weight: bold; border: 1px solid var(--success) !important; }
-    .hidden { display: none !important; }
-
-    /* Modales */
+    /* Boîtes de dialogue modales */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.85);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
@@ -102,17 +69,17 @@
     .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
     .btn-cancel { background: #444; color: white; flex: 1; }
     .btn-confirm { background: var(--primary); color: #000; flex: 1; }
-    table.cheat-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
-    table.cheat-table th, table.cheat-table td { padding: 8px 6px; border-bottom: 1px solid #333; text-align: left; }
-    table.cheat-table th { color: var(--primary); font-weight: bold; }
+
+    /* Tableau des réglages 40W */
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid #333; text-align: left; }
+    th { color: var(--primary); font-weight: bold; }
     .tag-grav { background: #1b5e20; color: #a5d6a7; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; }
     .tag-cut { background: #b71c1c; color: #ffcdd2; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; }
   </style>
 </head>
 <body>
-<!-- FIN PARTIE 1 -->
 
-<!-- DÉBUT PARTIE 2 -->
   <div class="header">
     <div class="badge">Genmitsu L8 (40W) • CutLabX</div><br>
     <span id="step-counter" style="color: var(--muted); font-size: 0.9rem;">Étape 1 sur 5</span>
@@ -123,84 +90,6 @@
     <div>
       <h2 id="step-title"></h2>
       <ul id="step-list"></ul>
-
-      <!-- ZONE INTERACTIVE SPÉCIFIQUE À L'ÉTAPE 3 -->
-      <div id="step3-interactive" class="hidden">
-        <p style="margin-bottom: 6px; font-weight: bold; color: #4fc3f7;">Que souhaites-tu faire maintenant ?</p>
-        <div class="choice-group">
-          <button class="btn-choice" id="btn-mode-projet" onclick="setStep3Mode('projet')">📁 J'ai déjà mon fichier projet</button>
-          <button class="btn-choice" id="btn-mode-test" onclick="setStep3Mode('test')">🧪 Créer un fichier de test</button>
-        </div>
-
-        <!-- Option A : Fichier projet existant -->
-        <div id="panel-projet" class="sub-box hidden">
-          <h3>Importer & régler ton projet</h3>
-          <ol>
-            <li>Importe ton fichier (image, SVG ou DXF) dans <strong>CutLabX</strong>.</li>
-            <li>Place et redimensionne ton dessin sur la photo de ta pièce (zone max : 390 × 390 mm).</li>
-            <li>Entre la <strong>Vitesse (mm/min)</strong> et la <strong>Puissance (%)</strong> en t'aidant de l'aide-mémoire ci-dessous, puis clique sur <strong>Étape faite ✓</strong>.</li>
-          </ol>
-        </div>
-
-        <!-- Option B : Générer un fichier de test -->
-        <div id="panel-test" class="sub-box hidden">
-          <h3>1. Choisis le matériau à tester</h3>
-          <select id="mat-select" onchange="onSelectMaterial()">
-            <option value="">-- Sélectionner un matériau --</option>
-          </select>
-
-          <div id="mat-details" class="hidden">
-            <div class="params-grid">
-              <div class="param-card"><div class="param-lbl">Vitesse centrale</div><div class="param-val" id="m-speed">-</div></div>
-              <div class="param-card"><div class="param-lbl">Puissance centrale</div><div class="param-val" id="m-power">-</div></div>
-              <div class="param-card"><div class="param-lbl">Intervalle</div><div class="param-val" id="m-spacing">-</div></div>
-              <div class="param-card"><div class="param-lbl">Passes</div><div class="param-val" id="m-pass">-</div></div>
-            </div>
-            <div id="m-note" class="tip hidden"></div>
-
-            <div id="test-workflow">
-              <!-- Placement & Hauteur du laser AVANT de sauver -->
-              <div class="focus-alert">
-                <h3 style="color: var(--warning); margin-bottom: 6px;">2. Place la pièce & règle la hauteur du laser</h3>
-                <ol style="margin-bottom: 0; font-size: 0.93rem;">
-                  <li><strong>Coin inférieur gauche :</strong> Pose une chute plane (min. 65 × 65 mm) tout en bas à gauche du plateau (origine 0,0). <em>CutLabX n'affiche pas le fichier de test PC sur son écran : la gravure démarrera en bas à gauche.</em></li>
-                  <li><strong>Hauteur du laser (Focale) :</strong> Tourne la molette/jauge de mise au point sur la tête 40W selon l'épaisseur (cran <strong>3 mm</strong> pour papier/carton fin, <strong>5 mm</strong> ou <strong>7 mm</strong> selon l'épaisseur) et descends la tête jusqu'à toucher la surface du matériau.</li>
-                </ol>
-              </div>
-
-              <!-- Tableau de correspondance & Téléchargement -->
-              <div style="margin-top: 14px;">
-                <h3>3. Tableau de repère & téléchargement</h3>
-                <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0;">
-                  Garde ce tableau sous les yeux : aucune valeur n'est écrite sur la pièce gravée. Le réglage de départ est en vert au centre.
-                </p>
-                <div id="grid-preview"></div>
-
-                <button class="btn-dl-img" onclick="downloadTestPNG()">📱💻 Fichier de test image pour PC ou téléphone (.png)</button>
-                <button class="btn-dl-nc" onclick="downloadTestNC()">💻 Fichier de test pour PC seulement (.nc)</button>
-              </div>
-
-              <!-- Consignes d'ouverture dans CutLabX -->
-              <div id="instr-png" class="sub-box hidden" style="border-color: #0288d1;">
-                <h3>4. Ouvrir l'image (.png) dans CutLabX</h3>
-                <ol style="margin-bottom: 0; font-size: 0.93rem;">
-                  <li>Dans <strong>CutLabX</strong> (téléphone ou PC), importe l'image <code>grille_test_...png</code> depuis ta galerie/dossier.</li>
-                  <li>Choisis le mode <strong>Niveaux de gris (Grayscale)</strong>, entre la vitesse (<strong id="lbl-png-v">-</strong>) et la puissance (<strong id="lbl-png-p">-</strong>), puis clique sur <strong>Étape faite ✓</strong> pour passer au cadrage.</li>
-                </ol>
-              </div>
-
-              <div id="instr-nc" class="sub-box hidden" style="border-color: #2e7d32;">
-                <h3>4. Exécuter le fichier (.nc) dans CutLabX sur PC</h3>
-                <ol style="margin-bottom: 0; font-size: 0.93rem;">
-                  <li>Dans <strong>CutLabX sur PC</strong>, clique sur <strong>Run GCode</strong> dans le panneau de droite et sélectionne le fichier <code>grille_test_...nc</code>.</li>
-                  <li><em>Aucun aperçu ne s'affiche à l'écran et aucun réglage n'est à entrer :</em> clique directement sur <strong>Étape faite ✓</strong> pour passer au cadrage et à la gravure.</li>
-                </ol>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="tip" id="step-tip"></div>
       <button class="btn-cheat" onclick="openCheatSheet()">📊 Aide-mémoire Réglages 40W</button>
     </div>
@@ -230,20 +119,70 @@
       <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0;">
         Vitesses en <strong>mm/min</strong>. Fais toujours un petit test sur une chute avant de lancer ton projet.
       </p>
-      <table class="cheat-table">
+      <table>
         <thead>
-          <tr><th>Matériau</th><th>Mode</th><th>Vitesse</th><th>Puiss.</th></tr>
+          <tr>
+            <th>Matériau</th>
+            <th>Mode</th>
+            <th>Vitesse</th>
+            <th>Puiss.</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td>Contreplaqué / Pin</td><td><span class="tag-grav">Gravure</span></td><td>30 000</td><td>80 %</td></tr>
-          <tr><td>MDF</td><td><span class="tag-grav">Gravure</span></td><td>35 000</td><td>80 %</td></tr>
-          <tr><td>Contreplaqué 3 mm</td><td><span class="tag-cut">Découpe</span></td><td>1 800</td><td>100 %</td></tr>
-          <tr><td>Contreplaqué 6 mm</td><td><span class="tag-cut">Découpe</span></td><td>800</td><td>100 %</td></tr>
-          <tr><td>Acrylique noir</td><td><span class="tag-grav">Gravure</span></td><td>35 000</td><td>80 %</td></tr>
-          <tr><td>Acrylique noir 3 mm</td><td><span class="tag-cut">Découpe</span></td><td>900</td><td>100 %</td></tr>
-          <tr><td>Carton / Papier épais</td><td><span class="tag-grav">Gravure</span></td><td>35 000</td><td>80 %</td></tr>
-          <tr><td>Carton 2 mm</td><td><span class="tag-cut">Découpe</span></td><td>6 000</td><td>80 %</td></tr>
-          <tr><td>Verre / Ardoise</td><td><span class="tag-grav">Gravure</span></td><td>6 000</td><td>100 %</td></tr>
+          <tr>
+            <td>Contreplaqué / Pin</td>
+            <td><span class="tag-grav">Gravure</span></td>
+            <td>30 000</td>
+            <td>80 %</td>
+          </tr>
+          <tr>
+            <td>MDF</td>
+            <td><span class="tag-grav">Gravure</span></td>
+            <td>35 000</td>
+            <td>80 %</td>
+          </tr>
+          <tr>
+            <td>Contreplaqué 3 mm</td>
+            <td><span class="tag-cut">Découpe</span></td>
+            <td>1 800</td>
+            <td>100 %</td>
+          </tr>
+          <tr>
+            <td>Contreplaqué 6 mm</td>
+            <td><span class="tag-cut">Découpe</span></td>
+            <td>800</td>
+            <td>100 %</td>
+          </tr>
+          <tr>
+            <td>Acrylique noir</td>
+            <td><span class="tag-grav">Gravure</span></td>
+            <td>35 000</td>
+            <td>80 %</td>
+          </tr>
+          <tr>
+            <td>Acrylique noir 3 mm</td>
+            <td><span class="tag-cut">Découpe</span></td>
+            <td>900</td>
+            <td>100 %</td>
+          </tr>
+          <tr>
+            <td>Carton / Papier épais</td>
+            <td><span class="tag-grav">Gravure</span></td>
+            <td>35 000</td>
+            <td>80 %</td>
+          </tr>
+          <tr>
+            <td>Carton 2 mm</td>
+            <td><span class="tag-cut">Découpe</span></td>
+            <td>6 000</td>
+            <td>80 %</td>
+          </tr>
+          <tr>
+            <td>Verre / Ardoise</td>
+            <td><span class="tag-grav">Gravure</span></td>
+            <td>6 000</td>
+            <td>100 %</td>
+          </tr>
         </tbody>
       </table>
       <div class="modal-actions">
@@ -251,23 +190,13 @@
       </div>
     </div>
   </div>
-<!-- FIN PARTIE 2 -->
+<!-- FIN DE LA PARTIE 1 : COLLEZ LA PARTIE 2 JUSTE EN DESSOUS -->
 
-
-<!-- DÉBUT PARTIE 3 -->
+<!-- DÉBUT DE LA PARTIE 2 : À COLLER APRÈS LA PARTIE 1 -->
   <script>
     const steps = [
       {
-        title: "Bienvenue dans le guide",
-        items: [
-          "Bienvenue dans ce guide pour prendre en main un graveur laser Genmitsu L8.",
-          "Ce guide suppose que tu es déjà capable de créer ou préparer tes propres images à graver ou à découper.",
-          "Tu peux y commencer un projet personnel ou créer une grille de test pour trouver les meilleurs réglages."
-        ],
-        tip: "⚠️ Porte les équipements de protection adaptés, respecte les consignes de sécurité du fabricant et reste à proximité de la machine pendant son fonctionnement."
-      },
-      {
-        title: "2. Allumage & Mise au point (Focale)",
+        title: "1. Allumage & Mise au point (Focale)",
         items: [
           "Allume la Genmitsu L8 et vérifie que le tuyau d'extraction d'air est placé vers l'extérieur.",
           "Ouvre le capot orange et pose ta pièce bien à plat sur le plateau nid d'abeille.",
@@ -276,99 +205,44 @@
         tip: "💡 Active toujours la pompe d'assistance d'air (Air Assist) pour éviter de noircir le bois."
       },
       {
-        title: "3. Connexion Wi-Fi à CutLabX",
+        title: "2. Connexion Wi-Fi à CutLabX",
         items: [
-          "Sur ton téléphone (ou PC), connecte-toi à la machine dans CutLabX (Wi-Fi « Genmitsu-L8-xxxx » ou câble USB sur PC).",
+          "Sur ton téléphone, connecte-toi au réseau Wi-Fi « Genmitsu-L8-xxxx ».",
           "Ouvre l'application CutLabX et connecte-toi à la machine.",
-          "Si tu utilises ton projet personnel, appuie sur l'icône Caméra dans CutLabX pour actualiser la photo du plateau."
+          "Appuie sur l'icône Caméra dans CutLabX pour actualiser la photo du plateau et voir ta pièce."
         ],
         tip: "📶 Si le téléphone signale « Pas d'accès Internet », choisis de rester connecté à ce Wi-Fi."
       },
       {
-        title: "4. Choix du fichier & Réglages (40W)",
+        title: "3. Placement & Réglages (40W)",
         items: [
-          "Choisis ci-dessous si tu souhaites graver ton propre fichier projet ou créer une grille de test pour trouver les bons réglages."
+          "Place et redimensionne ton dessin sur la photo de ta pièce dans CutLabX.",
+          "Vérifie que ton dessin reste dans la zone utile du module 40W (390 × 390 mm max).",
+          "Entre la Vitesse (mm/min) et la Puissance (%) en t'aidant du bouton ci-dessous."
         ],
         tip: "⚡ Avec un laser 40W, il faut aller très vite (25 000 à 35 000 mm/min) en gravure pour ne pas creuser le bois."
       },
       {
-        title: "5. Cadrage de sécurité (Frame)",
+        title: "4. Cadrage de sécurité (Frame)",
         items: [
           "Ferme complètement le capot orange de la L8.",
-          "Appuie sur « Aperçu / Cadrer » dans CutLabX (ou sur le bouton Frame à l'avant de la machine).",
-          "Vérifie à travers le capot que le rectangle lumineux reste bien sur ta pièce (en bas à gauche pour un fichier de test)."
+          "Appuie sur « Aperçu » dans CutLabX (ou sur le bouton Frame à l'avant de la machine).",
+          "Vérifie à travers le capot que le rectangle lumineux reste bien sur ta pièce."
         ],
-        tip: "🔄 Si le cadre déborde, déplace ta pièce ou ton visuel et relance l'aperçu."
+        tip: "🔄 Si le cadre déborde, déplace ton visuel dans CutLabX et relance l'aperçu."
       },
       {
-        title: "6. Gravure & Lecture des résultats",
+        title: "5. Gravure & Surveillance",
         items: [
           "Vérifie que le capot est bien fermé (sécurité obligatoire).",
-          "Appuie sur « Gravure / Démarrer » dans CutLabX (ou sur le bouton Start de la machine) et reste à proximité jusqu'à la fin.",
-          "Si tu as gravé une grille de test, consulte le tableau de l'étape 4 pour noter la vitesse et la puissance du meilleur carré."
+          "Appuie sur « Gravure » dans CutLabX (ou sur le bouton Start de la machine).",
+          "Reste à proximité de la machine jusqu'à la fin du travail."
         ],
         tip: "💨 À la fin, laisse l'extracteur tourner 15 secondes capot fermé avant de récupérer ta pièce."
       }
     ];
 
-    const materiauxData = [
-      { nom: "Panneau MDF", mode: "Gravure", spacing: 0.1, speed: 35000, power: 80, pass: 1, note: "" },
-      { nom: "Contreplaqué (Plywood)", mode: "Gravure", spacing: 0.1, speed: 35000, power: 100, pass: 1, note: "" },
-      { nom: "Pin (Pinewood)", mode: "Gravure", spacing: 0.1, speed: 35000, power: 100, pass: 1, note: "" },
-      { nom: "Carton Tung", mode: "Gravure", spacing: 0.1, speed: 38000, power: 80, pass: 1, note: "" },
-      { nom: "Carton (Paperboard)", mode: "Gravure", spacing: 0.1, speed: 35000, power: 80, pass: 1, note: "" },
-      { nom: "Papier A4", mode: "Gravure", spacing: 0.1, speed: 30000, power: 50, pass: 1, note: "" },
-      { nom: "Papier Kraft", mode: "Gravure", spacing: 0.1, speed: 25000, power: 100, pass: 1, note: "" },
-      { nom: "Acrylique noir", mode: "Gravure", spacing: 0.1, speed: 35000, power: 80, pass: 1, note: "" },
-      { nom: "Galet (Cobblestone)", mode: "Gravure", spacing: 0.1, speed: 30000, power: 60, pass: 1, note: "" },
-      { nom: "Céramique", mode: "Gravure", spacing: 0.07, speed: 15000, power: 100, pass: 1, note: "" },
-      { nom: "Métal enduit", mode: "Gravure", spacing: 0.1, speed: 35000, power: 45, pass: 1, note: "" },
-      { nom: "Métal électroplaqué", mode: "Gravure", spacing: 0.1, speed: 12000, power: 100, pass: 1, note: "" },
-      { nom: "Métal pur", mode: "Gravure", spacing: 0, speed: 0, power: 0, pass: 0, note: "⚠️ Gravure impossible avec ce laser diode. Un laser fibre Genmitsu est recommandé." },
-      { nom: "Verre", mode: "Gravure", spacing: 0.1, speed: 6000, power: 100, pass: 1, note: "" },
-      { nom: "Tissu (Fabric)", mode: "Gravure", spacing: 0.1, speed: 15000, power: 100, pass: 1, note: "" },
-      { nom: "Coton", mode: "Gravure", spacing: 0.1, speed: 35000, power: 80, pass: 1, note: "" },
-      { nom: "Acier inoxydable", mode: "Gravure", spacing: 0.1, speed: 35000, power: 80, pass: 1, note: "💡 Différents effets de couleur possibles selon la puissance et la vitesse." },
-      { nom: "Plastique ABS", mode: "Gravure", spacing: 0.1, speed: 35000, power: 100, pass: 1, note: "" },
-      { nom: "Silicone", mode: "Gravure", spacing: 0.1, speed: 6000, power: 100, pass: 1, note: "" },
-      { nom: "Caoutchouc", mode: "Gravure", spacing: 0.1, speed: 25000, power: 90, pass: 1, note: "" },
-      { nom: "Carrelage (Tile)", mode: "Gravure", spacing: 0.1, speed: 20000, power: 90, pass: 1, note: "" },
-      { nom: "Acier inoxydable 0.2 mm", mode: "Découpe", spacing: 0, speed: 180, power: 100, pass: 1, note: "" },
-      { nom: "Planche de pin 10 mm", mode: "Découpe", spacing: 0, speed: 220, power: 100, pass: 1, note: "" },
-      { nom: "Planche de pin 15 mm", mode: "Découpe", spacing: 0, speed: 170, power: 100, pass: 1, note: "" },
-      { nom: "Planche de pin 18 mm", mode: "Découpe", spacing: 0, speed: 150, power: 100, pass: 1, note: "" },
-      { nom: "Planche de pin 20 mm", mode: "Découpe", spacing: 0, speed: 150, power: 100, pass: 1, note: "" },
-      { nom: "Contreplaqué 5 mm", mode: "Découpe", spacing: 0, speed: 520, power: 100, pass: 1, note: "" },
-      { nom: "Contreplaqué 8 mm", mode: "Découpe", spacing: 0, speed: 300, power: 100, pass: 1, note: "" },
-      { nom: "Contreplaqué 10 mm", mode: "Découpe", spacing: 0, speed: 380, power: 100, pass: 1, note: "" },
-      { nom: "Panneau mousse 10 mm", mode: "Découpe", spacing: 0, speed: 380, power: 100, pass: 1, note: "" },
-      { nom: "Panneau mousse 12 mm", mode: "Découpe", spacing: 0, speed: 300, power: 100, pass: 1, note: "" },
-      { nom: "Panneau mousse 15 mm", mode: "Découpe", spacing: 0, speed: 160, power: 100, pass: 1, note: "" },
-      { nom: "Carton gris 3 mm", mode: "Découpe", spacing: 0, speed: 450, power: 100, pass: 1, note: "" },
-      { nom: "Carton blanc 5 mm", mode: "Découpe", spacing: 0, speed: 300, power: 100, pass: 2, note: "" },
-      { nom: "Carton ondulé 6 mm", mode: "Découpe", spacing: 0, speed: 750, power: 100, pass: 1, note: "" },
-      { nom: "Acrylique noir 5 mm", mode: "Découpe", spacing: 0, speed: 150, power: 100, pass: 1, note: "" },
-      { nom: "Acrylique noir 12 mm", mode: "Découpe", spacing: 0, speed: 100, power: 100, pass: 1, note: "" },
-      { nom: "PVC 7 mm", mode: "Découpe", spacing: 0, speed: 600, power: 100, pass: 1, note: "" },
-      { nom: "Papier A4", mode: "Découpe", spacing: 0, speed: 1800, power: 40, pass: 1, note: "" },
-      { nom: "Tissu tricoté", mode: "Découpe", spacing: 0, speed: 1800, power: 80, pass: 1, note: "" },
-      { nom: "Coton", mode: "Découpe", spacing: 0, speed: 1800, power: 80, pass: 1, note: "" },
-      { nom: "Plastique ABS", mode: "Découpe", spacing: 0, speed: 1800, power: 80, pass: 1, note: "" },
-      { nom: "Silicone", mode: "Découpe", spacing: 0, speed: 150, power: 100, pass: 4, note: "" }
-    ];
-<!-- FIN PARTIE 3 -->
-
-<!-- DÉBUT PARTIE 4 -->
     let current = 0;
-    let currentGrid = null;
-
-    const matSelect = document.getElementById("mat-select");
-    materiauxData.forEach((m, i) => {
-      const opt = document.createElement("option");
-      opt.value = i;
-      opt.textContent = `[${m.mode}] ${m.nom}`;
-      matSelect.appendChild(opt);
-    });
 
     function render() {
       const s = steps[current];
@@ -385,161 +259,45 @@
         list.appendChild(li);
       });
 
-      document.getElementById("step3-interactive").classList.toggle("hidden", current !== 3);
       document.getElementById("btn-prev").disabled = current === 0;
       document.getElementById("btn-next").textContent = current === steps.length - 1 ? "Terminer ✓" : "Étape faite ✓";
     }
 
-    function setStep3Mode(mode) {
-      document.getElementById("btn-mode-projet").classList.toggle("active", mode === "projet");
-      document.getElementById("btn-mode-test").classList.toggle("active", mode === "test");
-      document.getElementById("panel-projet").classList.toggle("hidden", mode !== "projet");
-      document.getElementById("panel-test").classList.toggle("hidden", mode !== "test");
-    }
-
-    function onSelectMaterial() {
-      const idx = matSelect.value;
-      const details = document.getElementById("mat-details");
-      document.getElementById("instr-png").classList.add("hidden");
-      document.getElementById("instr-nc").classList.add("hidden");
-      if (idx === "") { details.classList.add("hidden"); return; }
-
-      const item = materiauxData[idx];
-      const noteEl = document.getElementById("m-note");
-      if (item.note) { noteEl.textContent = item.note; noteEl.classList.remove("hidden"); }
-      else { noteEl.classList.add("hidden"); }
-
-      if (item.speed === 0) {
-        document.getElementById("m-speed").textContent = "-";
-        document.getElementById("m-power").textContent = "-";
-        document.getElementById("m-spacing").textContent = "-";
-        document.getElementById("m-pass").textContent = "-";
-        document.getElementById("test-workflow").classList.add("hidden");
-        details.classList.remove("hidden");
-        return;
-      }
-
-      document.getElementById("test-workflow").classList.remove("hidden");
-      document.getElementById("m-speed").textContent = item.speed + " mm/min";
-      document.getElementById("m-power").textContent = item.power + " %";
-      document.getElementById("m-spacing").textContent = item.spacing ? item.spacing + " mm" : "Contour";
-      document.getElementById("m-pass").textContent = item.pass;
-
-      const mult = [0.6, 0.8, 1.0, 1.2, 1.4];
-      const vitesses = mult.map(m => Math.round(item.speed * m));
-      const puissances = item.power >= 90 ? [60, 70, 80, 90, 100] : mult.map(m => Math.min(100, Math.max(10, Math.round(item.power * m))));
-      currentGrid = { item, vitesses, puissances };
-
-      let html = `<table class="mini-grid"><tr><th>Vit.\\Puiss.</th>`;
-      puissances.forEach(p => html += `<th>${p}%</th>`);
-      html += `</tr>`;
-      vitesses.forEach((v, r) => {
-        html += `<tr><th>${v}</th>`;
-        puissances.forEach((p, c) => {
-          const cls = (r === 2 && c === 2) ? 'class="center-cell"' : '';
-          html += `<td ${cls}>${p}%<br><small>${v}</small></td>`;
-        });
-        html += `</tr>`;
-      });
-      html += `</table>`;
-      document.getElementById("grid-preview").innerHTML = html;
-      details.classList.remove("hidden");
-    }
-
-    function downloadTestPNG() {
-      if (!currentGrid) return;
-      const { item, puissances } = currentGrid;
-      const canvas = document.createElement("canvas");
-      canvas.width = 700; canvas.height = 350;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, 700, 350);
-      ctx.fillStyle = "#000000"; ctx.font = "bold 20px sans-serif";
-      ctx.fillText(`Test Puissance - ${item.nom} (${item.speed} mm/min)`, 30, 40);
-
-      puissances.forEach((p, i) => {
-        const x = 35 + i * 130, y = 80, sz = 105;
-        const g = Math.round(255 * (1 - p / 100));
-        ctx.fillStyle = `rgb(${g},${g},${g})`; ctx.fillRect(x, y, sz, sz);
-        ctx.strokeStyle = "#000"; ctx.lineWidth = 2; ctx.strokeRect(x, y, sz, sz);
-        ctx.fillStyle = "#000"; ctx.font = "bold 18px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText(`${p} %`, x + sz / 2, y + sz + 28);
-      });
-      ctx.textAlign = "left"; ctx.font = "15px sans-serif";
-      ctx.fillText("Importer en mode Niveaux de gris (Grayscale) dans CutLabX", 35, 305);
-
-      const a = document.createElement("a");
-      a.href = canvas.toDataURL("image/png");
-      a.download = `grille_test_${item.nom.replace(/[^a-zA-Z0-9]/g, "_")}.png`;
-      a.click();
-
-      document.getElementById("lbl-png-v").textContent = item.speed + " mm/min";
-      document.getElementById("lbl-png-p").textContent = item.power + " %";
-      document.getElementById("instr-nc").classList.add("hidden");
-      document.getElementById("instr-png").classList.remove("hidden");
-    }
-
-    function downloadTestNC() {
-      if (!currentGrid) return;
-      const { item, vitesses, puissances } = currentGrid;
-      const taille = 8, espace = 3;
-      let gcode = [`; Grille de test Genmitsu L8 40W - ${item.nom} (${item.mode})`, `G21`, `G90`, `M4`];
-
-      for (let r = 0; r < 5; r++) {
-        const v = vitesses[r], y0 = r * (taille + espace);
-        for (let c = 0; c < 5; c++) {
-          const p = puissances[c], sVal = Math.round(p * 10), x0 = c * (taille + espace);
-          gcode.push(`G0 X${x0.toFixed(2)} Y${y0.toFixed(2)} S0`);
-          for (let pass = 0; pass < item.pass; pass++) {
-            if (item.mode === "Gravure") {
-              for (let dy = 0; dy <= taille; dy += 0.15) {
-                const yc = (y0 + dy).toFixed(2);
-                gcode.push(`G0 X${x0.toFixed(2)} Y${yc}`, `G1 X${(x0 + taille).toFixed(2)} Y${yc} F${v} S${sVal}`);
-              }
-            } else {
-              gcode.push(`G1 X${(x0 + taille).toFixed(2)} Y${y0.toFixed(2)} F${v} S${sVal}`);
-              gcode.push(`G1 X${(x0 + taille).toFixed(2)} Y${(y0 + taille).toFixed(2)} F${v} S${sVal}`);
-              gcode.push(`G1 X${x0.toFixed(2)} Y${(y0 + taille).toFixed(2)} F${v} S${sVal}`);
-              gcode.push(`G1 X${x0.toFixed(2)} Y${y0.toFixed(2)} F${v} S${sVal}`);
-            }
-          }
-          gcode.push(`S0`);
-        }
-      }
-      gcode.push(`G0 X-2 Y-2 S0`, `G1 X54 Y-2 F6000 S150`, `G1 X54 Y54 F6000 S150`, `G1 X-2 Y54 F6000 S150`, `G1 X-2 Y-2 F6000 S150`, `M5`, `G0 X0 Y0`);
-
-      const blob = new Blob([gcode.join("\n")], { type: "text/plain" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `grille_test_${item.nom.replace(/[^a-zA-Z0-9]/g, "_")}.nc`;
-      a.click();
-
-      document.getElementById("instr-png").classList.add("hidden");
-      document.getElementById("instr-nc").classList.remove("hidden");
-    }
-
     function openConfirm() {
-      document.getElementById("modal-text").textContent = `Confirmes-tu avoir complété : « ${steps[current].title} » ?`;
+      document.getElementById("modal-text").textContent =
+        `Confirmes-tu avoir complété : « ${steps[current].title} » ?`;
       document.getElementById("modal-confirm").style.display = "flex";
     }
-    function openCheatSheet() { document.getElementById("modal-cheat").style.display = "flex"; }
+
+    function openCheatSheet() {
+      document.getElementById("modal-cheat").style.display = "flex";
+    }
+
     function closeModals() {
       document.getElementById("modal-confirm").style.display = "none";
       document.getElementById("modal-cheat").style.display = "none";
     }
+
     function confirmStep() {
       closeModals();
-      if (current < steps.length - 1) { current++; render(); }
-      else { alert("Gravure terminée ! Attends que la fumée soit évacuée avant d'ouvrir le capot."); current = 0; render(); }
+      if (current < steps.length - 1) {
+        current++;
+        render();
+      } else {
+        alert("Gravure terminée ! Attends que la fumée soit évacuée avant d'ouvrir le capot.");
+        current = 0;
+        render();
+      }
     }
-    function prevStep() { if (current > 0) { current--; render(); } }
+
+    function prevStep() {
+      if (current > 0) {
+        current--;
+        render();
+      }
+    }
 
     render();
   </script>
 </body>
 </html>
-<!-- FIN PARTIE 4 -->
-
-
-
-
-
