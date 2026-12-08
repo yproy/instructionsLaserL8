@@ -168,6 +168,11 @@
         </ul>
       </div>
 
+      <div id="step4-safety-note" class="focus-alert hidden">
+        <strong>⚠️ Attention : risque d’endommager le laser.</strong>
+        Avant tout déplacement, remets le gabarit en position sécuritaire, avec la plus petite branche en bas.
+      </div>
+
       <!-- ZONE INTERACTIVE SPÉCIFIQUE À L'ÉTAPE 6 -->
       <div id="step6-interactive" class="hidden">
         <p style="margin-bottom: 6px; font-weight: bold; color: #4fc3f7;">Que souhaites-tu faire maintenant ?</p>
@@ -335,7 +340,8 @@
           "La puissance du laser et sa vitesse de déplacement influencent les résultats obtenus.",
           "Les grilles de test permettent d'observer l'effet combiné de la puissance et de la vitesse.",
           "Le papier est idéal pour commencer : peu coûteux et mince, il permet de distinguer facilement la gravure de la découpe.",
-          "Dépose une feuille de papier sous le laser, puis ajuste la hauteur pour que la branche numérotée 18 du gabarit touche la feuille."
+          "Dépose une feuille de papier sous le laser, puis ajuste la hauteur pour que la branche numérotée 18 du gabarit touche la feuille.",
+          "Si tu as un doute, consulte la photo de l'étape 3 avec le bouton « Retour »."
         ],
         tip: ""
       },
@@ -453,6 +459,7 @@
 
       document.getElementById("step2-visual").classList.toggle("hidden", current !== 1);
       document.getElementById("step3-visual").classList.toggle("hidden", current !== 2);
+      document.getElementById("step4-safety-note").classList.toggle("hidden", current !== 3);
       document.getElementById("step6-interactive").classList.toggle("hidden", current !== 5);
       document.getElementById("btn-prev").disabled = current === 0;
       document.getElementById("btn-next").textContent = current === steps.length - 1 ? "Terminer ✓" : "Étape faite ✓";
