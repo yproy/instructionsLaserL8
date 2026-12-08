@@ -1,6 +1,4 @@
-
 <!-- DÉBUT PARTIE 1 -->
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -31,7 +29,7 @@
       width: 100%; height: 8px; background: #333; border-radius: 4px; overflow: hidden; margin-top: 8px;
     }
     .progress-fill {
-      height: 100%; background: var(--primary); width: 20%; transition: width 0.3s ease;
+      height: 100%; background: var(--primary); width: 12.5%; transition: width 0.3s ease;
     }
     .card {
       background: var(--card); border-radius: 16px; padding: 20px; flex: 1;
@@ -91,7 +89,10 @@
     .center-cell { background: rgba(0, 200, 83, 0.25); color: #69f0ae; font-weight: bold; border: 1px solid var(--success) !important; }
     .machine-figure { margin: 14px 0 8px; }
     .machine-photo { display: block; width: 100%; max-height: 46vh; object-fit: contain; }
+    .height-adjustment-figure { display: flex; justify-content: center; }
+    .height-adjustment-photo { width: auto; max-width: 100%; max-height: 44vh; }
     .machine-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; padding: 0; list-style: none; font-size: 0.9rem; }
+    .height-adjustment-legend { grid-template-columns: 1fr; }
     .machine-legend li { display: flex; align-items: center; gap: 8px; margin: 0; }
     .legend-color { width: 14px; height: 14px; flex: 0 0 14px; border-radius: 50%; }
     .manual-link { display: block; margin-top: 6px; color: #4fc3f7; }
@@ -123,7 +124,7 @@
 <!-- DÉBUT PARTIE 2 -->
   <div class="header">
     <div class="badge">Genmitsu L8 (40W)</div><br>
-    <span id="step-counter" style="color: var(--muted); font-size: 0.9rem;">Étape 1 sur 7</span>
+    <span id="step-counter" style="color: var(--muted); font-size: 0.9rem;">Étape 1 sur 8</span>
     <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
   </div>
 
@@ -150,12 +151,29 @@
         </ul>
       </div>
 
-      <!-- ZONE INTERACTIVE SPÉCIFIQUE À L'ÉTAPE 5 -->
-      <div id="step5-interactive" class="hidden">
+      <div id="step3-visual" class="hidden">
+        <figure class="machine-figure height-adjustment-figure">
+          <img
+            class="machine-photo height-adjustment-photo"
+            src="./références/Photos (2)/1000000421.jpg"
+            alt="Tête laser de la Genmitsu L8 avec levier rouge et gabarit gradué à quatre positions, indiqués par des flèches de couleur"
+          >
+        </figure>
+        <ul class="machine-legend height-adjustment-legend">
+          <li><span class="legend-color" style="background:#ea1a18"></span>Levier de serrage</li>
+          <li><span class="legend-color" style="background:#02a9cd"></span>Position 3 : coupe épaisse (&gt; 20 mm ≈ 3/4 po)</li>
+          <li><span class="legend-color" style="background:#26e600"></span>Position 8 : coupe moyenne (10 à 20 mm ≈ 3/8 à 3/4 po)</li>
+          <li><span class="legend-color" style="background:#fee600"></span>Position 18 : gravure ou coupe mince (&lt; 10 mm ≈ 3/8 po)</li>
+          <li><span class="legend-color" style="background:#fff; border:1px solid #888"></span>Position sécuritaire : à remettre pour graver ou couper</li>
+        </ul>
+      </div>
+
+      <!-- ZONE INTERACTIVE SPÉCIFIQUE À L'ÉTAPE 6 -->
+      <div id="step6-interactive" class="hidden">
         <p style="margin-bottom: 6px; font-weight: bold; color: #4fc3f7;">Que souhaites-tu faire maintenant ?</p>
         <div class="choice-group">
-          <button class="btn-choice" id="btn-mode-projet" onclick="setStep5Mode('projet')">📁 J'ai déjà mon fichier projet</button>
-          <button class="btn-choice" id="btn-mode-test" onclick="setStep5Mode('test')">🧪 Créer un fichier de test</button>
+          <button class="btn-choice" id="btn-mode-projet" onclick="setStep6Mode('projet')">📁 J'ai déjà mon fichier projet</button>
+          <button class="btn-choice" id="btn-mode-test" onclick="setStep6Mode('test')">🧪 Créer un fichier de test</button>
         </div>
 
         <!-- Option A : Fichier projet existant -->
@@ -290,7 +308,6 @@
       {
         title: "Bienvenue dans le guide",
         items: [
-          "Bienvenue dans ce guide pour prendre en main un graveur laser Genmitsu L8.",
           "Ce guide suppose que tu es déjà capable de créer ou préparer tes propres images à graver ou à découper.",
           "Il suppose aussi que tu sais utiliser CutLabX — ou un logiciel équivalent — pour préparer et envoyer un projet à la machine.",
           "Ce guide t'accompagne pour lancer un projet personnel ou créer une grille de test qui t'aidera à trouver les bons réglages pour graver ou découper.",
@@ -306,16 +323,24 @@
         tip: "📘 Consulte le manuel d’utilisation pour les détails sur les commandes et leur fonctionnement."
       },
       {
-        title: "3. Allumage & mise au point (focale)",
+        title: "Ajustement de la hauteur du laser",
         items: [
-          "Allume la Genmitsu L8 et vérifie que le tuyau d'extraction d'air est placé vers l'extérieur.",
-          "Ouvre le capot orange et pose ta pièce bien à plat sur le plateau nid d'abeille.",
-          "Tourne la molette de mise au point sur la tête laser 40W selon l'épaisseur de ton matériau (ex. cran 3 mm, 5 mm ou 7 mm)."
+          "La hauteur s'ajuste avec le levier de serrage rouge et le gabarit à quatre positions."
         ],
-        tip: "💡 Active toujours la pompe d'assistance d'air (Air Assist) pour éviter de noircir le bois."
+        tip: ""
       },
       {
-        title: "4. Connexion Wi-Fi à la machine",
+        title: "Commencer par le commencement",
+        items: [
+          "La puissance du laser et sa vitesse de déplacement influencent les résultats obtenus.",
+          "Les grilles de test permettent d'observer l'effet combiné de la puissance et de la vitesse.",
+          "Le papier est idéal pour commencer : peu coûteux et mince, il permet de distinguer facilement la gravure de la découpe.",
+          "Dépose une feuille de papier sous le laser, puis ajuste la hauteur pour que la branche numérotée 18 du gabarit touche la feuille."
+        ],
+        tip: ""
+      },
+      {
+        title: "5. Connexion Wi-Fi à la machine",
         items: [
           "Sur ton téléphone (ou PC), connecte-toi à la machine dans CutLabX (Wi-Fi « Genmitsu-L8-xxxx » ou câble USB sur PC).",
           "Ouvre l'application CutLabX et connecte-toi à la machine.",
@@ -324,14 +349,14 @@
         tip: "📶 Si le téléphone signale « Pas d'accès Internet », choisis de rester connecté à ce Wi-Fi."
       },
       {
-        title: "5. Choix du fichier & réglages (40W)",
+        title: "6. Choix du fichier & réglages (40W)",
         items: [
           "Choisis ci-dessous si tu souhaites graver ton propre fichier projet ou créer une grille de test pour trouver les bons réglages."
         ],
         tip: "⚡ Avec un laser 40W, il faut aller très vite (25 000 à 35 000 mm/min) en gravure pour ne pas creuser le bois."
       },
       {
-        title: "6. Cadrage de sécurité (Frame)",
+        title: "7. Cadrage de sécurité (Frame)",
         items: [
           "Ferme complètement le capot orange de la L8.",
           "Appuie sur « Aperçu / Cadrer » dans CutLabX (ou sur le bouton Frame à l'avant de la machine).",
@@ -340,11 +365,11 @@
         tip: "🔄 Si le cadre déborde, déplace ta pièce ou ton visuel et relance l'aperçu."
       },
       {
-        title: "7. Gravure & lecture des résultats",
+        title: "8. Gravure & lecture des résultats",
         items: [
           "Vérifie que le capot est bien fermé (sécurité obligatoire).",
           "Appuie sur « Gravure / Démarrer » dans CutLabX (ou sur le bouton Start de la machine) et reste à proximité jusqu'à la fin.",
-          "Si tu as gravé une grille de test, consulte le tableau de l'étape 5 pour noter la vitesse et la puissance du meilleur carré."
+          "Si tu as gravé une grille de test, consulte le tableau de l'étape 6 pour noter la vitesse et la puissance du meilleur carré."
         ],
         tip: "💨 À la fin, laisse l'extracteur tourner 15 secondes capot fermé avant de récupérer ta pièce."
       }
@@ -415,6 +440,7 @@
       document.getElementById("progress").style.width = `${((current + 1) / steps.length) * 100}%`;
       document.getElementById("step-title").textContent = s.title;
       document.getElementById("step-tip-text").textContent = s.tip;
+      document.getElementById("step-tip").classList.toggle("hidden", !s.tip);
       document.getElementById("manual-link").classList.toggle("hidden", current !== 1);
 
       const list = document.getElementById("step-list");
@@ -426,12 +452,13 @@
       });
 
       document.getElementById("step2-visual").classList.toggle("hidden", current !== 1);
-      document.getElementById("step5-interactive").classList.toggle("hidden", current !== 4);
+      document.getElementById("step3-visual").classList.toggle("hidden", current !== 2);
+      document.getElementById("step6-interactive").classList.toggle("hidden", current !== 5);
       document.getElementById("btn-prev").disabled = current === 0;
       document.getElementById("btn-next").textContent = current === steps.length - 1 ? "Terminer ✓" : "Étape faite ✓";
     }
 
-    function setStep5Mode(mode) {
+    function setStep6Mode(mode) {
       document.getElementById("btn-mode-projet").classList.toggle("active", mode === "projet");
       document.getElementById("btn-mode-test").classList.toggle("active", mode === "test");
       document.getElementById("panel-projet").classList.toggle("hidden", mode !== "projet");
@@ -559,7 +586,7 @@
     }
 
     function openConfirm() {
-      if (current === 0) { current++; render(); return; }
+      if (current === 0 || current === 2) { current++; render(); return; }
       document.getElementById("modal-text").textContent = `Confirmes-tu avoir complété : « ${steps[current].title} » ?`;
       document.getElementById("modal-confirm").style.display = "flex";
     }
