@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Assistant Genmitsu L8 40W - CutLabX</title>
   <style>
     :root {
@@ -58,7 +58,7 @@
     .btn-prev:disabled { opacity: 0.3; cursor: not-allowed; }
     .btn-next { background: var(--success); color: #000; flex: 2; }
 
-    /* Styles du module choix de fichier & grille de test (Étape 3) */
+    /* Styles du module choix de fichier & grille de test */
     .choice-group { display: flex; gap: 10px; margin: 12px 0; flex-wrap: wrap; }
     .btn-choice {
       flex: 1; min-width: 140px; background: #262626; color: var(--text);
@@ -258,7 +258,16 @@
   <script>
     const steps = [
       {
-        title: "1. Allumage & Mise au point (Focale)",
+        title: "Bienvenue dans le guide",
+        items: [
+          "Bienvenue dans ce guide pour prendre en main un graveur laser Genmitsu L8.",
+          "Ce guide suppose que tu es déjà capable de créer ou préparer tes propres images à graver ou à découper.",
+          "Tu peux y commencer un projet personnel ou créer une grille de test pour trouver les meilleurs réglages."
+        ],
+        tip: "⚠️ Porte les équipements de protection adaptés, respecte les consignes de sécurité du fabricant et reste à proximité de la machine pendant son fonctionnement."
+      },
+      {
+        title: "2. Allumage & Mise au point (Focale)",
         items: [
           "Allume la Genmitsu L8 et vérifie que le tuyau d'extraction d'air est placé vers l'extérieur.",
           "Ouvre le capot orange et pose ta pièce bien à plat sur le plateau nid d'abeille.",
@@ -267,7 +276,7 @@
         tip: "💡 Active toujours la pompe d'assistance d'air (Air Assist) pour éviter de noircir le bois."
       },
       {
-        title: "2. Connexion Wi-Fi à CutLabX",
+        title: "3. Connexion Wi-Fi à CutLabX",
         items: [
           "Sur ton téléphone (ou PC), connecte-toi à la machine dans CutLabX (Wi-Fi « Genmitsu-L8-xxxx » ou câble USB sur PC).",
           "Ouvre l'application CutLabX et connecte-toi à la machine.",
@@ -276,14 +285,14 @@
         tip: "📶 Si le téléphone signale « Pas d'accès Internet », choisis de rester connecté à ce Wi-Fi."
       },
       {
-        title: "3. Choix du fichier & Réglages (40W)",
+        title: "4. Choix du fichier & Réglages (40W)",
         items: [
           "Choisis ci-dessous si tu souhaites graver ton propre fichier projet ou créer une grille de test pour trouver les bons réglages."
         ],
         tip: "⚡ Avec un laser 40W, il faut aller très vite (25 000 à 35 000 mm/min) en gravure pour ne pas creuser le bois."
       },
       {
-        title: "4. Cadrage de sécurité (Frame)",
+        title: "5. Cadrage de sécurité (Frame)",
         items: [
           "Ferme complètement le capot orange de la L8.",
           "Appuie sur « Aperçu / Cadrer » dans CutLabX (ou sur le bouton Frame à l'avant de la machine).",
@@ -292,11 +301,11 @@
         tip: "🔄 Si le cadre déborde, déplace ta pièce ou ton visuel et relance l'aperçu."
       },
       {
-        title: "5. Gravure & Lecture des résultats",
+        title: "6. Gravure & Lecture des résultats",
         items: [
           "Vérifie que le capot est bien fermé (sécurité obligatoire).",
           "Appuie sur « Gravure / Démarrer » dans CutLabX (ou sur le bouton Start de la machine) et reste à proximité jusqu'à la fin.",
-          "Si tu as gravé une grille de test, consulte le tableau de l'étape 3 pour noter la vitesse et la puissance du meilleur carré."
+          "Si tu as gravé une grille de test, consulte le tableau de l'étape 4 pour noter la vitesse et la puissance du meilleur carré."
         ],
         tip: "💨 À la fin, laisse l'extracteur tourner 15 secondes capot fermé avant de récupérer ta pièce."
       }
@@ -376,7 +385,7 @@
         list.appendChild(li);
       });
 
-      document.getElementById("step3-interactive").classList.toggle("hidden", current !== 2);
+      document.getElementById("step3-interactive").classList.toggle("hidden", current !== 3);
       document.getElementById("btn-prev").disabled = current === 0;
       document.getElementById("btn-next").textContent = current === steps.length - 1 ? "Terminer ✓" : "Étape faite ✓";
     }
