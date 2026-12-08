@@ -96,6 +96,13 @@
     .machine-legend li { display: flex; align-items: center; gap: 8px; margin: 0; }
     .legend-color { width: 14px; height: 14px; flex: 0 0 14px; border-radius: 50%; }
     .manual-link { display: block; margin-top: 6px; color: #4fc3f7; }
+    .cutlabx-links { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+    .cutlabx-links a { color: #4fc3f7; }
+    .cutlabx-qr-codes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .cutlabx-qr { margin: 0; text-align: center; }
+    .cutlabx-qr img { display: block; width: min(100%, 150px); height: auto; margin: 0 auto 6px; }
+    .cutlabx-qr figcaption { font-size: 0.9rem; }
+    .cutlabx-qr a { display: block; margin-top: 6px; color: #4fc3f7; font-size: 0.88rem; overflow-wrap: anywhere; }
     .hidden { display: none !important; }
 
     /* Modales */
@@ -124,7 +131,7 @@
 <!-- DÉBUT PARTIE 2 -->
   <div class="header">
     <div class="badge">Genmitsu L8 (40W)</div><br>
-    <span id="step-counter" style="color: var(--muted); font-size: 0.9rem;">Étape 1 sur 8</span>
+    <span id="step-counter" style="color: var(--muted); font-size: 0.9rem;">Étape 1 sur 9</span>
     <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
   </div>
 
@@ -133,7 +140,26 @@
       <h2 id="step-title"></h2>
       <ul id="step-list"></ul>
 
-      <div id="step2-visual" class="hidden">
+      <div id="step2-cutlabx-visual" class="hidden">
+        <div class="cutlabx-links">
+          <a href="https://www.cutlabx.com/" target="_blank" rel="noopener">Télécharger CutLabX pour ordinateur (PC ou Mac)</a>
+          <a href="./références/CutLabX-Français.pdf" target="_blank" rel="noopener">Guide de l’utilisateur CutLabX (PDF)</a>
+        </div>
+        <div class="cutlabx-qr-codes">
+          <figure class="cutlabx-qr">
+            <img src="./références/Photos (2)/téléchargementAndroid.png" alt="Code QR pour télécharger CutLabX sur Android">
+            <figcaption>Android</figcaption>
+            <a href="https://play.google.com/store/apps/details?id=org.qtproject.example.CutLabX&amp;pcampaignid=web_share" target="_blank" rel="noopener">Télécharger sur Google Play</a>
+          </figure>
+          <figure class="cutlabx-qr">
+            <img src="./références/Photos (2)/téléchargementIOS.png" alt="Code QR pour télécharger CutLabX sur iOS">
+            <figcaption>iOS</figcaption>
+            <a href="https://apps.apple.com/cn/app/cutlabx/id6468648065?platform=iphone" target="_blank" rel="noopener">Télécharger sur l’App Store</a>
+          </figure>
+        </div>
+      </div>
+
+      <div id="step3-visual" class="hidden">
         <figure class="machine-figure">
           <img
             class="machine-photo"
@@ -151,7 +177,7 @@
         </ul>
       </div>
 
-      <div id="step3-visual" class="hidden">
+      <div id="step4-visual" class="hidden">
         <figure class="machine-figure height-adjustment-figure">
           <img
             class="machine-photo height-adjustment-photo"
@@ -168,13 +194,13 @@
         </ul>
       </div>
 
-      <div id="step4-safety-note" class="focus-alert hidden">
+      <div id="step5-safety-note" class="focus-alert hidden">
         <strong>⚠️ Attention : risque d’endommager le laser.</strong>
         Avant tout déplacement, remets le gabarit en position sécuritaire, avec la plus petite branche en bas.
       </div>
 
-      <!-- ZONE INTERACTIVE SPÉCIFIQUE À L'ÉTAPE 6 -->
-      <div id="step6-interactive" class="hidden">
+      <!-- ZONE INTERACTIVE SPÉCIFIQUE À L'ÉTAPE 7 -->
+      <div id="step7-interactive" class="hidden">
         <p style="margin-bottom: 6px; font-weight: bold; color: #4fc3f7;">Que souhaites-tu faire maintenant ?</p>
         <div class="choice-group">
           <button class="btn-choice" id="btn-mode-projet" onclick="setStep6Mode('projet')">📁 J'ai déjà mon fichier projet</button>
@@ -321,32 +347,41 @@
         tip: "⚠️ Porte les équipements de protection adaptés, respecte les consignes de sécurité du fabricant et reste à proximité de la machine pendant son fonctionnement."
       },
       {
-        title: "2. Connexions & commandes de la L8",
+        title: "À propos de CutLabX",
+        items: [
+          "CutLabX fonctionne sur PC, Mac, Android et iOS.",
+          "La version pour ordinateur permet de créer des images à graver et/ou à découper.",
+          "La version pour téléphone permet plutôt de graver ou de découper des images déjà faites."
+        ],
+        tip: ""
+      },
+      {
+        title: "3. Connexions & commandes de la L8",
         items: [
           "Pour commencer, repère les connexions et les commandes de la machine en suivant les flèches colorées et la légende."
         ],
         tip: "📘 Consulte le manuel d’utilisation pour les détails sur les commandes et leur fonctionnement."
       },
       {
-        title: "Ajustement de la hauteur du laser",
+        title: "4. Ajustement de la hauteur du laser",
         items: [
           "La hauteur s'ajuste avec le levier de serrage rouge et le gabarit à quatre positions."
         ],
         tip: ""
       },
       {
-        title: "Commencer par le commencement",
+        title: "5. Commencer par le commencement",
         items: [
           "La puissance du laser et sa vitesse de déplacement influencent les résultats obtenus.",
           "Les grilles de test permettent d'observer l'effet combiné de la puissance et de la vitesse.",
           "Le papier est idéal pour commencer : peu coûteux et mince, il permet de distinguer facilement la gravure de la découpe.",
           "Dépose une feuille de papier sous le laser, puis ajuste la hauteur pour que la branche numérotée 18 du gabarit touche la feuille.",
-          "Si tu as un doute, consulte la photo de l'étape 3 avec le bouton « Retour »."
+          "Si tu as un doute, consulte la photo de l'étape 4 avec le bouton « Retour »."
         ],
         tip: ""
       },
       {
-        title: "5. Connexion Wi-Fi à la machine",
+        title: "6. Connexion Wi-Fi à la machine",
         items: [
           "Sur ton téléphone (ou PC), connecte-toi à la machine dans CutLabX (Wi-Fi « Genmitsu-L8-xxxx » ou câble USB sur PC).",
           "Ouvre l'application CutLabX et connecte-toi à la machine.",
@@ -355,14 +390,14 @@
         tip: "📶 Si le téléphone signale « Pas d'accès Internet », choisis de rester connecté à ce Wi-Fi."
       },
       {
-        title: "6. Choix du fichier & réglages (40W)",
+        title: "7. Choix du fichier & réglages (40W)",
         items: [
           "Choisis ci-dessous si tu souhaites graver ton propre fichier projet ou créer une grille de test pour trouver les bons réglages."
         ],
         tip: "⚡ Avec un laser 40W, il faut aller très vite (25 000 à 35 000 mm/min) en gravure pour ne pas creuser le bois."
       },
       {
-        title: "7. Cadrage de sécurité (Frame)",
+        title: "8. Cadrage de sécurité (Frame)",
         items: [
           "Ferme complètement le capot orange de la L8.",
           "Appuie sur « Aperçu / Cadrer » dans CutLabX (ou sur le bouton Frame à l'avant de la machine).",
@@ -371,11 +406,11 @@
         tip: "🔄 Si le cadre déborde, déplace ta pièce ou ton visuel et relance l'aperçu."
       },
       {
-        title: "8. Gravure & lecture des résultats",
+        title: "9. Gravure & lecture des résultats",
         items: [
           "Vérifie que le capot est bien fermé (sécurité obligatoire).",
           "Appuie sur « Gravure / Démarrer » dans CutLabX (ou sur le bouton Start de la machine) et reste à proximité jusqu'à la fin.",
-          "Si tu as gravé une grille de test, consulte le tableau de l'étape 6 pour noter la vitesse et la puissance du meilleur carré."
+          "Si tu as gravé une grille de test, consulte le tableau de l'étape 7 pour noter la vitesse et la puissance du meilleur carré."
         ],
         tip: "💨 À la fin, laisse l'extracteur tourner 15 secondes capot fermé avant de récupérer ta pièce."
       }
@@ -447,7 +482,7 @@
       document.getElementById("step-title").textContent = s.title;
       document.getElementById("step-tip-text").textContent = s.tip;
       document.getElementById("step-tip").classList.toggle("hidden", !s.tip);
-      document.getElementById("manual-link").classList.toggle("hidden", current !== 1);
+      document.getElementById("manual-link").classList.toggle("hidden", current !== 2);
 
       const list = document.getElementById("step-list");
       list.innerHTML = "";
@@ -457,10 +492,11 @@
         list.appendChild(li);
       });
 
-      document.getElementById("step2-visual").classList.toggle("hidden", current !== 1);
+      document.getElementById("step2-cutlabx-visual").classList.toggle("hidden", current !== 1);
       document.getElementById("step3-visual").classList.toggle("hidden", current !== 2);
-      document.getElementById("step4-safety-note").classList.toggle("hidden", current !== 3);
-      document.getElementById("step6-interactive").classList.toggle("hidden", current !== 5);
+      document.getElementById("step4-visual").classList.toggle("hidden", current !== 3);
+      document.getElementById("step5-safety-note").classList.toggle("hidden", current !== 4);
+      document.getElementById("step7-interactive").classList.toggle("hidden", current !== 6);
       document.getElementById("btn-prev").disabled = current === 0;
       document.getElementById("btn-next").textContent = current === steps.length - 1 ? "Terminer ✓" : "Étape faite ✓";
     }
@@ -593,7 +629,7 @@
     }
 
     function openConfirm() {
-      if (current === 0 || current === 2) { current++; render(); return; }
+      if (current === 0 || current === 3) { current++; render(); return; }
       document.getElementById("modal-text").textContent = `Confirmes-tu avoir complété : « ${steps[current].title} » ?`;
       document.getElementById("modal-confirm").style.display = "flex";
     }
