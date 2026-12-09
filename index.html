@@ -65,6 +65,7 @@
     .intro-screen h1 { margin: 0; color: var(--primary); font-size: 1.5rem; text-align: center; }
     .intro-image { display: block; width: 100%; max-height: 58vh; object-fit: contain; border-radius: 8px; }
     .intro-subtitle { margin: 0; font-size: 1.1rem; font-weight: bold; text-align: center; }
+    .completion-message { margin: 0; text-align: center; line-height: 1.5; }
     .intro-screen .btn-next { width: 100%; max-width: 420px; flex: 0 0 auto; margin-top: auto; }
 
     /* Styles du module choix de fichier & grille de test */
@@ -98,10 +99,13 @@
     .center-cell { background: rgba(0, 200, 83, 0.25); color: #69f0ae; font-weight: bold; border: 1px solid var(--success) !important; }
     .machine-figure { margin: 14px 0 8px; }
     .machine-photo { display: block; width: 100%; max-height: 46vh; object-fit: contain; }
+    .filter-figure { display: flex; justify-content: center; margin: 14px 0 8px; }
+    .filter-photo { display: block; width: auto; max-width: 100%; max-height: 44vh; object-fit: contain; }
     .height-adjustment-figure { display: flex; justify-content: center; }
     .height-adjustment-photo { width: auto; max-width: 100%; max-height: 44vh; }
     .machine-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; padding: 0; list-style: none; font-size: 0.9rem; }
     .height-adjustment-legend { grid-template-columns: 1fr; }
+    .machine-legend-single-column { grid-template-columns: 1fr; }
     .machine-legend li { display: flex; align-items: center; gap: 8px; margin: 0; }
     .legend-color { width: 14px; height: 14px; flex: 0 0 14px; border-radius: 50%; }
     .manual-link { display: block; margin-top: 6px; color: #4fc3f7; }
@@ -149,9 +153,15 @@
     <button class="btn-next" onclick="startGuide()">Passer à l’étape 1</button>
   </main>
 
+  <main class="intro-screen hidden" id="completion-screen">
+    <h1>Tutoriel terminé !</h1>
+    <p class="completion-message">Tu as parcouru toutes les étapes du tutoriel de la graveuse laser Genmitsu L8.</p>
+    <button class="btn-next" onclick="showCover()">Retour à la page couverture</button>
+  </main>
+
   <div class="header hidden" id="step-header">
     <div class="badge">Genmitsu L8 (40W)</div><br>
-    <span id="step-counter" style="color: var(--muted); font-size: 0.9rem;">Étape 1 sur 9</span>
+    <span id="step-counter" style="color: var(--muted); font-size: 0.9rem;">Étape 1 sur 11</span>
     <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
   </div>
 
@@ -187,7 +197,7 @@
             alt="Vue de face de la Genmitsu L8 avec des flèches colorées pointant vers ses connexions et commandes"
           >
         </figure>
-        <ul class="machine-legend">
+        <ul class="machine-legend machine-legend-single-column">
           <li><span class="legend-color" style="background:#ff1744"></span>USB vers le PC</li>
           <li><span class="legend-color" style="background:#00e676"></span>Caméra vers le PC</li>
           <li><span class="legend-color" style="background:#ffea00"></span>Vitesse du ventilateur (Air Assist)</li>
@@ -197,7 +207,21 @@
         </ul>
       </div>
 
-      <div id="step4-visual" class="hidden">
+      <div id="step4-filter-visual" class="hidden">
+        <figure class="filter-figure">
+          <img
+            class="filter-photo"
+            src="./références/Photos (2)/aspirateurFiltre.jpg"
+            alt="Filtre à air Genmitsu avec flèches rouge vers l’interrupteur et verte vers la commande de vitesse du ventilateur"
+          >
+        </figure>
+        <ul class="machine-legend machine-legend-single-column">
+          <li><span class="legend-color" style="background:#ff1744"></span>Alimentation (marche / arrêt)</li>
+          <li><span class="legend-color" style="background:#00e676"></span>Vitesse du ventilateur</li>
+        </ul>
+      </div>
+
+      <div id="step5-visual" class="hidden">
         <figure class="machine-figure height-adjustment-figure">
           <img
             class="machine-photo height-adjustment-photo"
@@ -214,13 +238,23 @@
         </ul>
       </div>
 
-      <div id="step5-safety-note" class="focus-alert hidden">
+      <div id="step6-safety-note" class="focus-alert hidden">
         <strong>⚠️ Attention : risque d’endommager le laser.</strong>
         Avant tout déplacement, remets le gabarit en position sécuritaire, avec la plus petite branche en bas.
       </div>
 
-      <!-- ZONE INTERACTIVE SPÉCIFIQUE À L'ÉTAPE 7 -->
-      <div id="step7-interactive" class="hidden">
+      <div id="step7-preparation-visual" class="hidden">
+        <figure class="machine-figure">
+          <img
+            class="machine-photo"
+            src="./références/Photos (2)/1000000423.jpg"
+            alt="Feuille alignée sur le nid d’abeille de la Genmitsu L8 à l’aide des règles graduées et de la règle aimantée"
+          >
+        </figure>
+      </div>
+
+      <!-- ZONE INTERACTIVE SPÉCIFIQUE À L'ÉTAPE 9 -->
+      <div id="step9-interactive" class="hidden">
         <p style="margin-bottom: 6px; font-weight: bold; color: #4fc3f7;">Que souhaites-tu faire maintenant ?</p>
         <div class="choice-group">
           <button class="btn-choice" id="btn-mode-projet" onclick="setStep6Mode('projet')">📁 J'ai déjà mon fichier projet</button>
@@ -376,32 +410,49 @@
         tip: ""
       },
       {
-        title: "3. Connexions & commandes de la L8",
+        title: "3. Connexions et commandes de la L8",
         items: [
           "Pour commencer, repère les connexions et les commandes de la machine en suivant les flèches colorées et la légende."
         ],
         tip: "📘 Consulte le manuel d’utilisation pour les détails sur les commandes et leur fonctionnement."
       },
       {
-        title: "4. Ajustement de la hauteur du laser",
+        title: "4. Commandes du filtre à air de la L8",
+        items: [
+          "La graveuse laser génère de la fumée avec tous les inconvénients que ça suppose. Il faut donc activer un filtre à air pour les éviter."
+        ],
+        tip: ""
+      },
+      {
+        title: "5. Ajustement de la hauteur du laser",
         items: [
           "La hauteur s'ajuste avec le levier de serrage rouge et le gabarit à quatre positions."
         ],
         tip: ""
       },
       {
-        title: "5. Commencer par le commencement",
+        title: "6. Commencer par le commencement",
         items: [
           "La puissance du laser et sa vitesse de déplacement influencent les résultats obtenus.",
           "Les grilles de test permettent d'observer l'effet combiné de la puissance et de la vitesse.",
           "Le papier est idéal pour commencer : peu coûteux et mince, il permet de distinguer facilement la gravure de la découpe.",
-          "Dépose une feuille de papier sous le laser, puis ajuste la hauteur pour que la branche numérotée 18 du gabarit touche la feuille.",
-          "Si tu as un doute, consulte la photo de l'étape 4 avec le bouton « Retour »."
+          "Éteins la L8 et dépose une feuille de papier sous le laser, puis ajuste la hauteur pour que la branche numérotée 18 du gabarit touche la feuille.",
+          "Si tu as un doute, consulte la photo de l'étape 5 avec le bouton « Retour »."
         ],
         tip: ""
       },
       {
-        title: "6. Connexion Wi-Fi à la machine",
+        title: "7. Préparer le martyr",
+        items: [
+          "Les trois règles graduées en centimètres de la L8 aident à enligner les bords des pièces à graver avec les déplacements du laser.",
+          "Dépose la feuille à brûler au centre du nid d'abeille de la L8.",
+          "Le souffle du ventilateur du laser déplacera la feuille si elle n'est pas fixée sur le nid d'abeille.",
+          "Fixe la feuille à l'aide de la règle mobile et aimantée en te servant des règles fixes (ex. : les deux extrémités à 13 cm) pour enligner la feuille."
+        ],
+        tip: ""
+      },
+      {
+        title: "8. Connexion Wi-Fi à la machine",
         items: [
           "Sur ton téléphone (ou PC), connecte-toi à la machine dans CutLabX (Wi-Fi « Genmitsu-L8-xxxx » ou câble USB sur PC).",
           "Ouvre l'application CutLabX et connecte-toi à la machine.",
@@ -410,14 +461,14 @@
         tip: "📶 Si le téléphone signale « Pas d'accès Internet », choisis de rester connecté à ce Wi-Fi."
       },
       {
-        title: "7. Choix du fichier & réglages (40W)",
+        title: "9. Choix du fichier & réglages (40W)",
         items: [
           "Choisis ci-dessous si tu souhaites graver ton propre fichier projet ou créer une grille de test pour trouver les bons réglages."
         ],
         tip: "⚡ Avec un laser 40W, il faut aller très vite (25 000 à 35 000 mm/min) en gravure pour ne pas creuser le bois."
       },
       {
-        title: "8. Cadrage de sécurité (Frame)",
+        title: "10. Cadrage de sécurité (Frame)",
         items: [
           "Ferme complètement le capot orange de la L8.",
           "Appuie sur « Aperçu / Cadrer » dans CutLabX (ou sur le bouton Frame à l'avant de la machine).",
@@ -426,11 +477,11 @@
         tip: "🔄 Si le cadre déborde, déplace ta pièce ou ton visuel et relance l'aperçu."
       },
       {
-        title: "9. Gravure & lecture des résultats",
+        title: "11. Gravure & lecture des résultats",
         items: [
           "Vérifie que le capot est bien fermé (sécurité obligatoire).",
           "Appuie sur « Gravure / Démarrer » dans CutLabX (ou sur le bouton Start de la machine) et reste à proximité jusqu'à la fin.",
-          "Si tu as gravé une grille de test, consulte le tableau de l'étape 7 pour noter la vitesse et la puissance du meilleur carré."
+          "Si tu as gravé une grille de test, consulte le tableau de l'étape 9 pour noter la vitesse et la puissance du meilleur carré."
         ],
         tip: "💨 À la fin, laisse l'extracteur tourner 15 secondes capot fermé avant de récupérer ta pièce."
       }
@@ -514,10 +565,12 @@
 
       document.getElementById("step2-cutlabx-visual").classList.toggle("hidden", current !== 1);
       document.getElementById("step3-visual").classList.toggle("hidden", current !== 2);
-      document.getElementById("step4-visual").classList.toggle("hidden", current !== 3);
-      document.getElementById("step5-safety-note").classList.toggle("hidden", current !== 4);
-      document.getElementById("step7-interactive").classList.toggle("hidden", current !== 6);
-      document.getElementById("btn-prev").disabled = current === 0;
+      document.getElementById("step4-filter-visual").classList.toggle("hidden", current !== 3);
+      document.getElementById("step5-visual").classList.toggle("hidden", current !== 4);
+      document.getElementById("step6-safety-note").classList.toggle("hidden", current !== 5);
+      document.getElementById("step7-preparation-visual").classList.toggle("hidden", current !== 6);
+      document.getElementById("step9-interactive").classList.toggle("hidden", current !== 8);
+      document.getElementById("btn-prev").disabled = false;
       document.getElementById("btn-next").textContent = current === steps.length - 1 ? "Terminer ✓" : "Étape faite ✓";
     }
 
@@ -530,8 +583,29 @@
 
     function startGuide() {
       document.getElementById("intro-screen").classList.add("hidden");
+      document.getElementById("completion-screen").classList.add("hidden");
       document.getElementById("step-header").classList.remove("hidden");
       document.getElementById("step-card").classList.remove("hidden");
+      window.scrollTo(0, 0);
+    }
+
+    function showCover() {
+      current = 0;
+      render();
+      document.getElementById("intro-screen").classList.remove("hidden");
+      document.getElementById("completion-screen").classList.add("hidden");
+      document.getElementById("step-header").classList.add("hidden");
+      document.getElementById("step-card").classList.add("hidden");
+      window.scrollTo(0, 0);
+    }
+
+    function showCompletion() {
+      current = 0;
+      document.getElementById("intro-screen").classList.add("hidden");
+      document.getElementById("completion-screen").classList.remove("hidden");
+      document.getElementById("step-header").classList.add("hidden");
+      document.getElementById("step-card").classList.add("hidden");
+      window.scrollTo(0, 0);
     }
 
     function onSelectMaterial() {
@@ -666,9 +740,9 @@
     function confirmStep() {
       closeModals();
       if (current < steps.length - 1) { current++; render(); }
-      else { alert("Gravure terminée ! Attends que la fumée soit évacuée avant d'ouvrir le capot."); current = 0; render(); }
+      else { showCompletion(); }
     }
-    function prevStep() { if (current > 0) { current--; render(); } }
+    function prevStep() { if (current > 0) { current--; render(); } else { showCover(); } }
 
     render();
   </script>
