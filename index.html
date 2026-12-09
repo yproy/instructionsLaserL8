@@ -57,6 +57,15 @@
     .btn-prev { background: #333; color: var(--text); flex: 1; }
     .btn-prev:disabled { opacity: 0.3; cursor: not-allowed; }
     .btn-next { background: var(--success); color: #000; flex: 2; }
+    .intro-screen {
+      display: flex; flex: 1; flex-direction: column; align-items: center; gap: 16px;
+      min-height: calc(100vh - 32px); padding: 20px; background: var(--card); border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .intro-screen h1 { margin: 0; color: var(--primary); font-size: 1.5rem; text-align: center; }
+    .intro-image { display: block; width: 100%; max-height: 58vh; object-fit: contain; border-radius: 8px; }
+    .intro-subtitle { margin: 0; font-size: 1.1rem; font-weight: bold; text-align: center; }
+    .intro-screen .btn-next { width: 100%; max-width: 420px; flex: 0 0 auto; margin-top: auto; }
 
     /* Styles du module choix de fichier & grille de test */
     .choice-group { display: flex; gap: 10px; margin: 12px 0; flex-wrap: wrap; }
@@ -129,20 +138,31 @@
 <!-- FIN PARTIE 1 -->
 
 <!-- DÉBUT PARTIE 2 -->
-  <div class="header">
+  <main class="intro-screen" id="intro-screen">
+    <h1>Le scan magique du CBQ</h1>
+    <img
+      class="intro-image"
+      src="./références/Photos (2)/Le scan magique de l’atelier CBQ.png"
+      alt="Deux membres du Club des bricoleurs du Québec découvrent les codes QR sur une graveuse laser"
+    >
+    <p class="intro-subtitle">Graveuse laser Genmitsu L8</p>
+    <button class="btn-next" onclick="startGuide()">Passer à l’étape 1</button>
+  </main>
+
+  <div class="header hidden" id="step-header">
     <div class="badge">Genmitsu L8 (40W)</div><br>
     <span id="step-counter" style="color: var(--muted); font-size: 0.9rem;">Étape 1 sur 9</span>
     <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
   </div>
 
-  <div class="card">
+  <div class="card hidden" id="step-card">
     <div>
       <h2 id="step-title"></h2>
       <ul id="step-list"></ul>
 
       <div id="step2-cutlabx-visual" class="hidden">
         <div class="cutlabx-links">
-          <a href="https://www.cutlabx.com/" target="_blank" rel="noopener">Télécharger CutLabX pour ordinateur (PC ou Mac)</a>
+          <a href="https://www.cutlabx.com/" target="_blank" rel="noopener">Télécharger CutLabX pour ordinateur (PC ou Mac) à l'adresse www.cutlabx.com</a>
           <a href="./références/CutLabX-Français.pdf" target="_blank" rel="noopener">Guide de l’utilisateur CutLabX (PDF)</a>
         </div>
         <div class="cutlabx-qr-codes">
@@ -508,6 +528,12 @@
       document.getElementById("panel-test").classList.toggle("hidden", mode !== "test");
     }
 
+    function startGuide() {
+      document.getElementById("intro-screen").classList.add("hidden");
+      document.getElementById("step-header").classList.remove("hidden");
+      document.getElementById("step-card").classList.remove("hidden");
+    }
+
     function onSelectMaterial() {
       const idx = matSelect.value;
       const details = document.getElementById("mat-details");
@@ -629,7 +655,6 @@
     }
 
     function openConfirm() {
-      if (current === 0 || current === 3) { current++; render(); return; }
       document.getElementById("modal-text").textContent = `Confirmes-tu avoir complété : « ${steps[current].title} » ?`;
       document.getElementById("modal-confirm").style.display = "flex";
     }
